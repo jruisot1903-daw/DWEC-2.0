@@ -1,5 +1,5 @@
 //import {sayHello, edad} from "./modules/usuarios.js";
-import { Usuario as User } from "../modules/usuarios.js";
+import { Usuario as User, Gamer } from "../modules/usuarios.js";
 const info = document.getElementById("info");
 
 // info.innerHTML = sayHello("Pepe") + ", tienes " + edad + " años.";
@@ -11,8 +11,17 @@ const info = document.getElementById("info");
 // })
 
 
-var user1 = new User("Pepe", "Ordoñez");
-var user2 = new User();
+let arrayUsuarios = new Array (
+    new User("Pepe", "Ordoñez"),
+    new User("Iron man", "Pérez"),
+    new User("Ana","Jiménz"),
+    new User("Capitán América", "Gutierrez"),
+    new User("Hulk", "Del pozo")
+)
 
-info.innerHTML = "Usuario: "+user1.nombre+" "+user1.apellidos+" creado Correctamente.<br>";
-info.innerHTML += "Usuario: "+user2.nombre+" "+user2.apellidos+" creado Correctamente.";
+let gamer1 = new Gamer("Auron","Play","Mario Bros");
+let UsuariosOrdenados = User.ordenaUsu(arrayUsuarios);
+
+info.innerHTML = "Gamer1 :"+gamer1.Nombre
+
+console.dir (UsuariosOrdenados);
