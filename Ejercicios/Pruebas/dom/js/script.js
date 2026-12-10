@@ -232,7 +232,7 @@ function pulsaPais(e) {
  * @param {string} estilos
  * @return node o null si no se ha podido crear el nodo
  */
-function createNode (tipo, texto, id, styles) {
+function createNode (tipo, texto, id) {
     let elemento = null;
 
     if ((tipo) && (typeof tipo === "string")) 
@@ -247,9 +247,6 @@ function createNode (tipo, texto, id, styles) {
 
     if (id != "") 
         elemento.id = id;
-
-    if ((styles) && (typeof styles === "string") && (styles != ""))
-        elemento.style = styles;
 
     return elemento;
 }

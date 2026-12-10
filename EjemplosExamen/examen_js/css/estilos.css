@@ -1,0 +1,10 @@
+body { font-family: Arial, sans-serif; max-width: 900px; margin: auto; padding: 15px; background: #f4f4f4; }
+section { background: white; padding: 15px; margin-bottom: 15px; border-radius: 8px; }
+form label, form div { display: block; margin-bottom: 8px; }
+button { padding: 5px 10px; margin: 3px; cursor: pointer; }
+table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+th, td { border: 1px solid #999; padding: 5px; text-align: left; }
+.error { color: #c00; }
+.ok { color: green; }
+.mal { border: 2px solid #c00; }
+.destacado { background: yellow; }

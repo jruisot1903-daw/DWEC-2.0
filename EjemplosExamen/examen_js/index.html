@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Chuleta JS</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <!-- IMPORTAR JS: defer = se ejecuta con el HTML ya cargado y EN ORDEN.
+       Primero el archivo que declara las funciones que usan los demás -->
+  <script src="js/utiles.js" defer></script>
+  <script src="js/formulario.js" defer></script>
+  <script src="js/dom.js" defer></script>
+  <script src="js/ventanas.js" defer></script>
+  <!-- Módulos (import/export). Solo funcionan con servidor (Live Server) -->
+  <script type="module" src="js/principal.mjs"></script>
+</head>
+<body>
+  <h1>Chuleta de examen</h1>
+  <p id="modulo"></p>
+
+  <section>
+    <h2>1. Formulario</h2>
+    <form id="formulario" name="formulario" novalidate>
+      <label>Nombre <input type="text" id="nombre"></label>
+      <label>DNI <input type="text" id="dni" placeholder="12345678Z"></label>
+      <label>Email <input type="text" id="email"></label>
+      <label>Nacimiento <input type="date" id="nacimiento"></label>
+      <label>Fecha alta (dd/mm/aaaa) <input type="text" id="alta"></label>
+      <label>Curso
+        <select id="curso">
+          <option value="">--Elige--</option>
+          <option value="daw">DAW</option>
+          <option value="dam">DAM</option>
+        </select>
+      </label>
+      <div>Turno:
+        <input type="radio" name="turno" value="mañana" checked> Mañana
+        <input type="radio" name="turno" value="tarde"> Tarde
+      </div>
+      <div>Aficiones:
+        <input type="checkbox" name="aficion" value="cine"> Cine
+        <input type="checkbox" name="aficion" value="deporte"> Deporte
+      </div>
+      <label>Comentario <textarea id="comentario"></textarea></label>
+      <button type="submit">Guardar</button>
+      <button type="reset">Limpiar</button>
+    </form>
+    <ul id="errores" class="error"></ul>
+    <table>
+      <thead><tr><th>Nombre</th><th>DNI</th><th>Edad</th><th>Alta</th><th>Datos</th><th>Acciones</th></tr></thead>
+      <tbody id="tabla"></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>2. Nodos</h2>
+    <input type="text" id="texto" placeholder="Texto del elemento">
+    <div id="botones">
+      <button data-accion="final">Añadir al final</button>
+      <button data-accion="principio">Añadir al principio</button>
+      <button data-accion="despues">Insertar tras el 1º</button>
+      <button data-accion="modificar">Modificar 1º</button>
+      <button data-accion="reemplazar">Reemplazar 1º</button>
+      <button data-accion="clonar">Clonar último</button>
+      <button data-accion="borrar">Borrar último</button>
+      <button data-accion="vaciar">Vaciar</button>
+    </div>
+    <ul id="lista"><li>Elemento inicial</li></ul>
+  </section>
+
+  <section>
+    <h2>3. Ventanas</h2>
+    <button id="abrir">Abrir hija</button>
+    <button id="enviar">Enviar texto a la hija</button>
+    <button id="cerrar">Cerrar hija</button>
+    <input type="text" id="mensaje" placeholder="Mensaje para la hija">
+    <p>Recibido de la hija: <strong id="recibido">-</strong></p>
+  </section>
+
+  <section>
+    <h2>4. Expresiones regulares</h2>
+    <select id="tipoRegex"></select>
+    <input type="text" id="valorRegex" placeholder="Prueba un valor">
+    <span id="resultadoRegex"></span>
+    <p><code id="patron"></code></p>
+  </section>
+</body>
+</html>
